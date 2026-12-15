@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+class Emailoperations
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter the email id:");
+        String el = sc.nextLine();
+
+        System.out.println("Length of email id: " + el.length());
+
+        int pos = el.indexOf('@');
+        String usnl = el.substring(0, pos);
+
+        System.out.println("Username is: " + usnl);
+
+        String d = el.substring(pos + 1);
+
+        if (d.equals("bmsce.ac.in"))
+            System.out.println("Correct domain");
+        else
+            System.out.println("Incorrect domain");
+
+        System.out.println("Lowercase: " + el.toLowerCase());
+
+        System.out.println("Enter prefix:");
+        String pre = sc.nextLine();
+
+        if (el.startsWith(pre))
+            System.out.println("Correct prefix");
+        else
+            System.out.println("Incorrect prefix");
+
+        if (el.endsWith("bmsce.ac.in"))
+            System.out.println("Correct suffix");
+        else
+            System.out.println("Incorrect suffix");
+
+        String up = el.replace("bmsce.ac.in", "cse.bmsce.ac.in");
+
+        System.out.println("String after replacing is: " + up);
+
+        if (el.contains("cse"))
+            System.out.println("Contains cse");
+        else
+            System.out.println("Does not contain CSE");
+
+        System.out.println("After trim: " + el.trim());
+
+        System.out.println("Enter the other email id:");
+        String e2 = sc.nextLine();
+
+        if (el.equals(e2))
+            System.out.println("Both the emails are equal");
+        else
+            System.out.println("Both the emails are not equal");
+
+        sc.close();
+    }
+}
