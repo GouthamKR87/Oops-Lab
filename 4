@@ -1,0 +1,64 @@
+package transaction;
+
+public class Account {
+    int accNum;
+    double bal;
+
+    public Account(int accNum, double bal) {
+        this.accNum = accNum;
+        this.bal = bal;
+    }
+
+    public void deposit(double amount) {
+        bal = amount;
+        System.out.println("Deposited" + amount);
+    }
+
+    public void withdraw(double amount) {
+        if (amount <= bal) {
+            bal -= amount;
+            System.out.println("Withdrawn: " + amount);
+        }
+        else {
+            System.out.println("Insufficient Balance");
+        }
+    }
+
+    public double getBalance() {
+        return bal;
+    }
+
+    public int getAccountNumber() {
+        return accNum;
+    }
+}
+
+
+
+package reports;
+
+import transaction.Account;
+
+public class TransactionReport {
+    public void generateReport(Account acc) {
+        System.out.println("\n---Transaction Report---");
+        System.out.println("Account Number: " + acc.getAccountNumber());
+        System.out.println("Current balance: " + acc.getBalance());
+    }
+}
+
+
+import transaction.Account;
+import reports.TransactionReport;
+
+public class MainApp {
+    public static void main(String[] args) {
+        Account acc = new Account(123, 5000);
+
+        acc.deposit(2000);
+        acc.withdraw(1500);
+
+        TransactionReport rep = new TransactionReport();
+        rep.generateReport(acc);
+    }
+}
